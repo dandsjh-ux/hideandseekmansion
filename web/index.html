@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hide and Seek Mansion</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 15V7l7-5 7 5v8z' fill='%2333363a'/%3E%3Cpath d='M4 9h8v2.6H4z' fill='%23ffb95e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lobby">
+<canvas id="c" aria-label="3D view of the house"></canvas>
+<div id="slit" aria-hidden="true"></div>
+
+<main id="front">
+  <form id="join" hidden>
+    <h1>Hide and Seek Mansion</h1>
+    <label for="name">What is your name?</label>
+    <div class="row"><input id="name" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" required><button class="primary">Join the game</button></div>
+  </form>
+
+  <section id="wait" hidden>
+    <h1>Hide and Seek Mansion</h1>
+    <p id="youare"></p>
+    <p id="waiting" class="dim" role="status"></p>
+    <div id="howto"></div>
+  </section>
+
+  <section id="host" hidden>
+    <div class="cols">
+      <div class="side">
+        <h1>Hide and Seek Mansion</h1>
+        <div id="joinbox"><div id="qr"></div><div><p>Join the same Wi-Fi, then scan this code or open:</p><strong id="addr"></strong><p id="addr2" class="dim"></p></div></div>
+        <fieldset id="cfg"><legend>This round</legend></fieldset>
+      </div>
+      <div class="people">
+        <header><h2 id="pcount">Players</h2><button id="pick" type="button">Pick a seeker for me</button></header>
+        <ul id="plist"></ul>
+        <footer><p id="why" role="status"></p><button id="start" class="primary big">Start the round</button></footer>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <h1 id="winner"></h1>
+    <p id="winsub"></p>
+    <div class="cols">
+      <div><h2>Where everyone was</h2><ul id="ends"></ul></div>
+      <div id="review"><h2>What did the clues mean?</h2><ul id="clues"></ul></div>
+    </div>
+    <div class="row"><button id="again" class="primary big">Back to the lobby</button><p id="endwait" class="dim">Waiting for the host.</p></div>
+  </section>
+</main>
+<div id="load" role="status"><span id="loadword">Opening the house</span><div><i id="bar"></i></div></div>
+
+<div id="hud">
+  <div id="room"></div>
+  <div id="clock"><b id="time">0:00</b><span id="count"></span></div>
+  <nav id="tools"><button id="bMap" aria-expanded="false">Map</button><button id="bSound"></button><button id="bQual"></button><button id="bStop" hidden>End round</button></nav>
+  <div id="clue" role="status" aria-live="polite"><small id="clueh"></small><p id="cluet"></p><div id="next"><i></i></div></div>
+  <i id="dot"></i>
+  <button id="prompt"><kbd>E</kbd><span id="ptext"></span></button>
+  <div id="joy"><i></i></div>
+  <div id="watch"><button id="wPrev" aria-label="Previous player">&lsaquo;</button><span id="wName"></span><button id="wNext" aria-label="Next player">&rsaquo;</button></div>
+  <button id="grab">Click to look around with the mouse</button>
+  <div id="blind"><div><h2>You are a seeker</h2><b id="bcount"></b><p>Everyone is hiding. Wait here.</p><div id="blindhow"></div></div></div>
+</div>
+<aside id="map" aria-label="Floor plan" inert><header><div class="seg" role="group" aria-label="Floor"><button data-f="0">Ground floor</button><button data-f="1">Middle floor</button><button data-f="2">Top floor</button><button data-f="3">Garden</button></div><button id="closeMap">Close</button></header><svg id="plan"></svg></aside>
+<div id="toast" role="status"></div>
+<div id="gone" role="alert"><div><h2 id="goneh"></h2><p id="gonep"></p></div></div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
